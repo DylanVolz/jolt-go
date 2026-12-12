@@ -1,6 +1,13 @@
 # Contributor Guide
 
-This guide is for contributors who need to rebuild the pre-built binaries for jolt-go.
+This guide is for contributors who need to rebuild the pre-built binaries for this fork of jolt-go.
+
+## Contributors
+
+- **Dylan Volz** ([@DylanVolz](https://github.com/DylanVolz)) - maintainer of this fork
+- **Craig O'Donnell** - creator of the original [bbitechnologies/jolt-go](https://github.com/bbitechnologies/jolt-go)
+
+Send changes for this fork as pull requests to [DylanVolz/jolt-go](https://github.com/DylanVolz/jolt-go/pulls).
 
 ## Overview
 
@@ -16,7 +23,7 @@ These binaries are committed to the repository in the `jolt/lib/` directory, ens
 ## Prerequisites
 
 ### Required Tools
-- **Go 1.20+**
+- **Go 1.25.3+**
 - **Git**
 - **CMake 3.15+**
 - **Docker** (for Linux builds)
@@ -32,10 +39,8 @@ Clone Jolt Physics to a location of your choice:
 git clone https://github.com/jrouwe/JoltPhysics.git ~/JoltPhysics
 cd ~/JoltPhysics
 
-# Optionally check out a specific version
+# Check out the version this fork is built against
 git checkout v5.7.0
-# Or use latest main
-git pull origin main
 ```
 
 ### 2. Set JOLT_SRC Environment Variable
@@ -88,8 +93,8 @@ When updating to a new Jolt Physics version:
 1. **Update Jolt source:**
    ```bash
    cd $JOLT_SRC
-   git pull origin main
-   # Or checkout specific tag: git checkout v5.7.0
+   git fetch --tags
+   git checkout vX.Y.Z  # the new Jolt release
    ```
 
 2. **Rebuild all binaries:**
@@ -104,19 +109,11 @@ When updating to a new Jolt Physics version:
    go test ./...
    ```
 
-4. **Commit and tag the binaries:**
+4. **Update the version** in `README.md`, this file, and `.github/workflows/build-binaries.yml`.
+
+5. **Commit on a branch and open a pull request:**
    ```bash
-   git add jolt/lib/
-   git commit -m "Update binaries to Jolt Physics v5.7.0"
-   git tag v0.2.0
-   git push origin main --tags
-   ```
-
-### Release Process
-
-To create a new release after updating binaries:
-
-   ```bash
-   git tag v0.2.0
-   git push origin main --tags
+   git add jolt/lib/ README.md CONTRIBUTORS.md .github/workflows/build-binaries.yml
+   git commit -m "Update to Jolt Physics vX.Y.Z"
+   git push -u origin HEAD
    ```
