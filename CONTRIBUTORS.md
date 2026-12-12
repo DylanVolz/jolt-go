@@ -11,7 +11,7 @@ jolt-go ships with pre-built static libraries for:
 
 These binaries are committed to the repository in the `jolt/lib/` directory, ensuring the package works immediately with `go get`.
 
-**Current Jolt Physics Version:** v5.5.0
+**Current Jolt Physics Version:** v5.7.0
 
 ## Prerequisites
 
@@ -33,7 +33,7 @@ git clone https://github.com/jrouwe/JoltPhysics.git ~/JoltPhysics
 cd ~/JoltPhysics
 
 # Optionally check out a specific version
-git checkout v5.4.0
+git checkout v5.7.0
 # Or use latest main
 git pull origin main
 ```
@@ -89,7 +89,7 @@ When updating to a new Jolt Physics version:
    ```bash
    cd $JOLT_SRC
    git pull origin main
-   # Or checkout specific tag: git checkout v5.5.0
+   # Or checkout specific tag: git checkout v5.7.0
    ```
 
 2. **Rebuild all binaries:**
@@ -107,7 +107,7 @@ When updating to a new Jolt Physics version:
 4. **Commit and tag the binaries:**
    ```bash
    git add jolt/lib/
-   git commit -m "Update binaries to Jolt Physics v5.5.0"
+   git commit -m "Update binaries to Jolt Physics v5.7.0"
    git tag v0.2.0
    git push origin main --tags
    ```

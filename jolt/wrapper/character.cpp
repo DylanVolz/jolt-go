@@ -266,7 +266,7 @@ int JoltCharacterVirtualGetActiveContacts(const JoltCharacterVirtual character,
 
 	for (int i = 0; i < numToReturn; i++)
 	{
-		const CharacterVirtual::Contact& c = activeContacts[i];
+		const CharacterContact& c = activeContacts[i];
 
 		// Copy position
 		contacts[i].positionX = static_cast<float>(c.mPosition.GetX());

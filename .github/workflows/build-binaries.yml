@@ -1,7 +1,7 @@
 name: Build and Test Binaries
 
 env:
-  DEFAULT_JOLT_VERSION: v5.5.0
+  DEFAULT_JOLT_VERSION: v5.7.0
 
 on:
   push:
@@ -24,7 +24,7 @@ on:
       jolt_version:
         description: 'Jolt Physics version/commit to build (e.g., v5.4.0, latest, or commit hash)'
         required: false
-        default: 'v5.5.0'
+        default: 'v5.7.0'
 
 jobs:
   build-darwin-arm64:

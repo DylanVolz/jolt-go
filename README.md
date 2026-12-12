@@ -7,7 +7,7 @@ Go bindings for [Jolt Physics](https://github.com/jrouwe/JoltPhysics), a fast an
 - Pre-built binaries - no compilation required
 - Cross-platform support (macOS ARM64, Linux x86-64, Linux ARM64)
 - Simple, idiomatic Go API
-- Built on Jolt Physics v5.5.0
+- Built on Jolt Physics v5.7.0
 - Runnable feature examples for CharacterVirtual, contact events, path constraints, soft bodies, and state recording
 
 ## Installation
