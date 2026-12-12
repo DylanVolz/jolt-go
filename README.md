@@ -2,6 +2,8 @@
 
 Go bindings for [Jolt Physics](https://github.com/jrouwe/JoltPhysics), a fast and flexible physics engine written in C++.
 
+This is [DylanVolz's fork](https://github.com/DylanVolz/jolt-go) of [bbitechnologies/jolt-go](https://github.com/bbitechnologies/jolt-go). It adds bindings for collision layers, contact listeners, constraints, ragdolls, soft bodies, more shape types, and state recording.
+
 ## Features
 
 - Pre-built binaries - no compilation required
@@ -15,11 +17,16 @@ Go bindings for [Jolt Physics](https://github.com/jrouwe/JoltPhysics), a fast an
 **Requirements:**
 - Go 1.25.3 or later
 
+This fork keeps the original module path, so imports stay `github.com/bbitechnologies/jolt-go/jolt`. From your module's directory, point that path at the fork:
+
 ```bash
-go get github.com/bbitechnologies/jolt-go
+go mod edit -replace github.com/bbitechnologies/jolt-go=github.com/DylanVolz/jolt-go@main
+go get github.com/bbitechnologies/jolt-go/jolt
 ```
 
-That's it! Pre-built binaries are included in the repository, so no compilation is required.
+Without the `replace`, `go get` installs the original project, which lacks this fork's additions.
+
+Pre-built binaries are included in the repository, so no compilation is required.
 
 ## Quick Start
 
@@ -91,7 +98,7 @@ Smoke-test the full example set with:
 | macOS         | x86-64       | 🚧     |
 | Windows       | x86-64       | 🚧     |
 
-Want support for another platform? Open an issue or see [CONTRIBUTORS.md](CONTRIBUTORS.md) for build instructions.
+Want support for another platform? See [CONTRIBUTORS.md](CONTRIBUTORS.md) for build instructions, then open a [pull request](https://github.com/DylanVolz/jolt-go/pulls).
 
 ## Architecture
 
@@ -133,5 +140,7 @@ Contributions are welcome! Please see [CONTRIBUTORS.md](CONTRIBUTORS.md) for:
 This project follows the same license as Jolt Physics. See [LICENSE](LICENSE) for details.
 
 ## Acknowledgments
+
+Forked from [bbitechnologies/jolt-go](https://github.com/bbitechnologies/jolt-go), created by Craig O'Donnell.
 
 Built on top of the excellent [Jolt Physics](https://github.com/jrouwe/JoltPhysics) engine by Jorrit Rouwe.
