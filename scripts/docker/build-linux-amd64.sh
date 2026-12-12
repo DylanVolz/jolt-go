@@ -11,7 +11,7 @@ cmake .. \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_CXX_COMPILER=g++ \
     -DCMAKE_CXX_FLAGS="-fno-lto" \
-    -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF \
+    -DINTERPROCEDURAL_OPTIMIZATION=OFF \
     -DDISABLE_CUSTOM_ALLOCATOR=ON \
     -DTARGET_UNIT_TESTS=OFF \
     -DTARGET_HELLO_WORLD=OFF \
@@ -52,6 +52,8 @@ echo 'Copying binaries to output...'
 mkdir -p /build/output
 cp libjolt_wrapper.a /build/output/
 cp /build/JoltPhysics/Build/linux_amd64_release/libJolt.a /build/output/
+# Debug info makes this >100 MB, over GitHub's file size limit
+strip --strip-debug /build/output/libJolt.a
 
 echo '✅ Linux amd64 binaries built successfully!'
 ls -lh /build/output/
