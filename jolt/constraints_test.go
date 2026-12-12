@@ -200,7 +200,9 @@ func makeSliderHinge(t *testing.T) (*PhysicsSystem, *BodyInterface, *BodyID, *Co
 
 	anchorShape := CreateSphere(0.2)
 	t.Cleanup(func() { anchorShape.Destroy() })
-	anchor := bi.CreateBody(anchorShape, Vec3{X: 0, Y: 0, Z: 0}, MotionTypeStatic, false)
+	// Sensor: the bodies start at the same point, so a solid anchor would eject
+	// the body in an arbitrary, platform-dependent direction.
+	anchor := bi.CreateBody(anchorShape, Vec3{X: 0, Y: 0, Z: 0}, MotionTypeStatic, true)
 	t.Cleanup(func() { anchor.Destroy() })
 
 	bodyShape := CreateSphere(0.2)
