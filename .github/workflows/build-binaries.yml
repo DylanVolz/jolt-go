@@ -28,7 +28,7 @@ on:
 
 jobs:
   build-darwin-arm64:
-    runs-on: macos-14  # macOS ARM64 runner
+    runs-on: macos-15  # macOS ARM64 runner
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -131,7 +131,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: macos-14
+          - os: macos-15
             arch: arm64
             artifact: darwin-arm64-binaries
             lib_path: darwin_arm64
